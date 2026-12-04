@@ -1,0 +1,1159 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<title>الجراحة العامة - جامعة العميد | شرح مفصل، بطاقات، وامتحان</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --surface: #ffffff;
+    --surface-alt: #f1f5f9;
+    --primary: #0f4c81;
+    --primary-light: #2563eb;
+    --secondary: #0d9488;
+    --accent: #e11d48;
+    --text: #0f172a;
+    --text-muted: #475569;
+    --border: #cbd5e1;
+    --badge-bg: #fee2e2;
+    --badge-text: #be123c;
+    --term-bg: #e0f2fe;
+    --term-text: #0369a1;
+    --success: #16a34a;
+    --danger: #dc2626;
+    --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+  }
+
+  [data-theme="dark"] {
+    --bg: #0b1120;
+    --surface: #1e293b;
+    --surface-alt: #0f172a;
+    --primary: #38bdf8;
+    --primary-light: #60a5fa;
+    --secondary: #2dd4bf;
+    --accent: #fb7185;
+    --text: #f1f5f9;
+    --text-muted: #94a3b8;
+    --border: #334155;
+    --badge-bg: rgba(244, 63, 94, 0.18);
+    --badge-text: #fda4af;
+    --term-bg: rgba(56, 189, 248, 0.15);
+    --term-text: #7dd3fc;
+    --success: #4ade80;
+    --danger: #f87171;
+    --shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.8;
+    transition: background-color 0.25s, color 0.25s;
+    padding-bottom: 60px;
+  }
+
+  .en {
+    direction: ltr;
+    display: inline-block;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    font-weight: 700;
+    background: var(--term-bg);
+    color: var(--term-text);
+    padding: 1px 7px;
+    border-radius: 6px;
+    font-size: 0.9em;
+    margin: 0 2px;
+  }
+
+  .num {
+    background: var(--badge-bg);
+    color: var(--badge-text);
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-weight: 800;
+    font-size: 0.92em;
+    transition: filter 0.2s;
+  }
+
+  body.recall-mode .num {
+    filter: blur(5px);
+    cursor: pointer;
+    user-select: none;
+  }
+  body.recall-mode .num:hover,
+  body.recall-mode .num.revealed {
+    filter: none;
+  }
+
+  /* Header */
+  header {
+    background: linear-gradient(135deg, #0f4c81 0%, #092c4c 100%);
+    color: #ffffff;
+    padding: 20px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .header-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .header-title h1 {
+    font-size: clamp(1.15rem, 2.5vw, 1.55rem);
+    font-weight: 800;
+  }
+
+  .header-title p {
+    font-size: clamp(0.8rem, 1.5vw, 0.92rem);
+    opacity: 0.9;
+  }
+
+  .header-actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .icon-btn {
+    background: rgba(255,255,255,0.15);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.3);
+    padding: 8px 14px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 0.88rem;
+    backdrop-filter: blur(6px);
+    transition: 0.2s;
+  }
+  .icon-btn:hover { background: rgba(255,255,255,0.28); }
+  .icon-btn.active { background: #0d9488; border-color: #2dd4bf; }
+
+  /* Main Layout */
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px 16px;
+  }
+
+  /* Navigation Modes */
+  .nav-modes {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+
+  .mode-btn {
+    padding: 12px 10px;
+    background: var(--surface);
+    color: var(--text);
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    font-weight: 800;
+    font-size: clamp(0.85rem, 1.6vw, 1rem);
+    cursor: pointer;
+    transition: 0.2s;
+    text-align: center;
+  }
+
+  .mode-btn.active {
+    background: var(--primary);
+    color: #0b1120;
+    border-color: var(--primary);
+  }
+  :root:not([data-theme="dark"]) .mode-btn.active {
+    color: #ffffff;
+  }
+
+  /* Lecture Selector Grid/Bar */
+  .lec-bar {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+    scrollbar-width: thin;
+  }
+
+  .lec-pill {
+    padding: 9px 15px;
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 0.88rem;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: 0.2s;
+  }
+
+  .lec-pill.active {
+    background: var(--secondary);
+    color: #0b1120;
+    border-color: var(--secondary);
+  }
+  :root:not([data-theme="dark"]) .lec-pill.active {
+    color: #ffffff;
+  }
+
+  /* Detailed Lecture Cards */
+  .lec-section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: clamp(18px, 3vw, 28px);
+    margin-bottom: 24px;
+    box-shadow: var(--shadow);
+  }
+
+  .lec-header {
+    border-bottom: 2px solid var(--border);
+    padding-bottom: 12px;
+    margin-bottom: 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .lec-header h2 {
+    color: var(--primary);
+    font-size: clamp(1.15rem, 2.2vw, 1.45rem);
+  }
+
+  .topic-block {
+    background: var(--surface-alt);
+    border-right: 4px solid var(--secondary);
+    padding: 16px;
+    border-radius: 10px;
+    margin-bottom: 16px;
+  }
+
+  .topic-block h3 {
+    color: var(--secondary);
+    font-size: 1.1rem;
+    margin-bottom: 10px;
+  }
+
+  .topic-block p {
+    margin-bottom: 10px;
+    color: var(--text);
+  }
+
+  .topic-block ul {
+    padding-right: 22px;
+  }
+
+  .topic-block li {
+    margin-bottom: 8px;
+  }
+
+  .pearl-box {
+    background: rgba(225, 29, 72, 0.08);
+    border: 1px dashed var(--accent);
+    padding: 12px 16px;
+    border-radius: 10px;
+    margin-top: 12px;
+    font-size: 0.95rem;
+  }
+
+  .table-wrap {
+    overflow-x: auto;
+    margin: 14px 0;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 520px;
+    font-size: 0.92rem;
+  }
+
+  th, td {
+    padding: 11px 12px;
+    border: 1px solid var(--border);
+    text-align: center;
+  }
+
+  th {
+    background: var(--surface-alt);
+    color: var(--primary);
+    font-weight: 800;
+  }
+
+  /* Flashcards */
+  .fc-container {
+    max-width: 720px;
+    margin: 0 auto;
+  }
+
+  .fc-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .flashcard {
+    perspective: 1200px;
+    height: clamp(260px, 38vh, 330px);
+    cursor: pointer;
+    margin-bottom: 18px;
+  }
+
+  .fc-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
+    transform-style: preserve-3d;
+  }
+
+  .flashcard.flipped .fc-inner {
+    transform: rotateY(180deg);
+  }
+
+  .fc-front, .fc-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 18px;
+    padding: 26px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background: var(--surface);
+    border: 2px solid var(--primary);
+    box-shadow: var(--shadow);
+  }
+
+  .fc-back {
+    transform: rotateY(180deg);
+    border-color: var(--secondary);
+    background: var(--surface-alt);
+  }
+
+  .fc-badge {
+    position: absolute;
+    top: 14px;
+    right: 16px;
+    background: var(--term-bg);
+    color: var(--term-text);
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 700;
+  }
+
+  .fc-hint {
+    position: absolute;
+    bottom: 14px;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+  }
+
+  .btn-row {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    padding: 10px 20px;
+    border-radius: 10px;
+    border: none;
+    font-weight: 800;
+    font-size: 0.92rem;
+    cursor: pointer;
+    background: var(--primary);
+    color: #fff;
+    transition: 0.2s;
+  }
+  [data-theme="dark"] .btn { color: #0b1120; }
+  .btn.sec { background: var(--secondary); }
+  .btn.outline {
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+
+  /* Quiz */
+  .quiz-card {
+    max-width: 820px;
+    margin: 0 auto;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: clamp(18px, 3vw, 28px);
+    box-shadow: var(--shadow);
+  }
+
+  .progress-bar {
+    height: 10px;
+    background: var(--surface-alt);
+    border-radius: 999px;
+    overflow: hidden;
+    margin: 12px 0 20px;
+    border: 1px solid var(--border);
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: var(--secondary);
+    width: 0%;
+    transition: width 0.3s;
+  }
+
+  .q-opt {
+    display: block;
+    width: 100%;
+    text-align: left;
+    direction: ltr;
+    padding: 14px 16px;
+    margin-bottom: 10px;
+    background: var(--surface-alt);
+    color: var(--text);
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    font-size: 0.96rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.15s;
+  }
+
+  .q-opt:hover:not(:disabled) {
+    border-color: var(--primary);
+  }
+
+  .q-opt.correct {
+    background: rgba(22, 163, 74, 0.2);
+    border-color: var(--success);
+    color: var(--text);
+  }
+
+  .q-opt.wrong {
+    background: rgba(220, 38, 38, 0.2);
+    border-color: var(--danger);
+    color: var(--text);
+  }
+
+  .exp-box {
+    background: var(--term-bg);
+    border-right: 4px solid var(--primary);
+    padding: 14px 16px;
+    border-radius: 10px;
+    margin-top: 14px;
+    display: none;
+  }
+
+  .hidden { display: none !important; }
+
+  @media (min-width: 768px) {
+    .lec-bar { flex-wrap: wrap; overflow-x: visible; }
+  }
+</style>
+</head>
+<body data-theme="dark">
+
+<header>
+  <div class="header-inner">
+    <div class="header-title">
+      <h1>الجراحة العامة — الشرح المفصل والاختبارات</h1>
+      <p>كلية الطب • جامعة العميد | شرح عربي معمق مع المصطلحات الإنجليزية</p>
+    </div>
+    <div class="header-actions">
+      <button class="icon-btn" id="recallBtn" onclick="toggleRecall()">👁️ طمس الأرقام</button>
+      <button class="icon-btn" id="themeBtn" onclick="toggleTheme()">☀️ الوضع الفاتح</button>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+  <div class="nav-modes">
+    <button class="mode-btn active" onclick="switchMode('study', this)">📚 الشرح المفصل</button>
+    <button class="mode-btn" onclick="switchMode('cards', this)">🗂️ بطاقات الاستذكار</button>
+    <button class="mode-btn" onclick="switchMode('quiz', this)">📝 الامتحان التفاعلي</button>
+  </div>
+
+  <div class="lec-bar" id="lecBar">
+    <button class="lec-pill active" onclick="selectLecture('all', this)">جميع المحاضرات (6)</button>
+    <button class="lec-pill" onclick="selectLecture('1', this)">1 & 2. الاستجابة الأيضية</button>
+    <button class="lec-pill" onclick="selectLecture('3', this)">3. السوائل والتغذية</button>
+    <button class="lec-pill" onclick="selectLecture('4', this)">4. استئصال الأمعاء و TPN</button>
+    <button class="lec-pill" onclick="selectLecture('5', this)">5. الإصابات الشديدة (Trauma)</button>
+    <button class="lec-pill" onclick="selectLecture('6', this)">6. الأكياس والقرح والناسور</button>
+    <button class="lec-pill" onclick="selectLecture('7', this)">7. شقوق البطن والخيوط</button>
+  </div>
+
+  <!-- DETAILED EXPLANATION SECTION -->
+  <div id="studyView">
+
+    <!-- LECTURE 1 & 2 -->
+    <section class="lec-section" data-lec="1">
+      <div class="lec-header">
+        <h2>المحاضرة 1 و 2: الاستجابة الأيضية للإصابة (<span class="en">Metabolic Response to Injury</span>)</h2>
+      </div>
+
+      <div class="topic-block">
+        <h3>أولاً: مفهوم الاستتباب (<span class="en">Homeostasis</span>) ونموذج الصدمة والتدفق (<span class="en">Ebb & Flow Model</span>)</h3>
+        <p>عندما يتعرض الجسم لصدمة جراحية أو حادث، يطلق سلسلة من التفاعلات العصبية والهرمونية والمناعية تهدف إلى الحفاظ على تروية الأعضاء الحيوية (الدماغ والقلب) وتوفير الطاقة والمواد الأولية لالتئام الجروح. قسّم العالم <span class="en">Cuthbertson</span> هذه الاستجابة إلى مرحلتين رئيسيتين:</p>
+        <div class="table-wrap">
+          <table>
+            <tr>
+              <th>وجه المقارنة</th>
+              <th>مرحلة الصدمة (<span class="en">Ebb Phase</span>)</th>
+              <th>مرحلة التدفق (<span class="en">Flow Phase</span>)</th>
+            </tr>
+            <tr>
+              <td><strong>التوقيت والمدة</strong></td>
+              <td>تبدأ فوراً وتستمر <span class="num">24 – 48 ساعة</span> بعد الإصابة</td>
+              <td>تبدأ بعد استقرار الدورة الدموية، وتنقسم إلى:<br>1. طور الهدم <span class="en">Catabolic</span> (<span class="num">3 – 10 أيام</span>)<br>2. طور البناء <span class="en">Anabolic</span> (يستمر لأسابيع)</td>
+            </tr>
+            <tr>
+              <td><strong>معدل الأيض (<span class="en">BMR</span>)</strong></td>
+              <td>ينخفض (<span class="en">Decreased BMR</span>) لتقليل استهلاك الطاقة</td>
+              <td>يرتفع بشدة (<span class="en">Hypermetabolism</span>) بنسبة <span class="num">+15% إلى +25%</span> في الجراحة، وقد يتجاوز <span class="num">+100%</span> في الحروق الشديدة</td>
+            </tr>
+            <tr>
+              <td><strong>الدورة الدموية والحرارة</strong></td>
+              <td>نقص حجم الدم (<span class="en">Hypovolaemia</span>)، انخفاض النتاج القلبي (<span class="en">Decreased CO</span>)، انخفاض الحرارة (<span class="en">Hypothermia</span>)، وحماض لاكتيكي (<span class="en">Lactic acidosis</span>)</td>
+              <td>ارتفاع النتاج القلبي (<span class="en">Increased CO</span>)، توسع الأوعية، حمى (<span class="en">Pyrexia</span>)، وذمة نسيجية، وزيادة استهلاك الأوكسجين</td>
+            </tr>
+            <tr>
+              <td><strong>الهرمونات المسيطرة</strong></td>
+              <td><span class="en">Catecholamines</span>، <span class="en">Cortisol</span>، و <span class="en">Aldosterone</span></td>
+              <td>الهرمونات المضادة للأنسولين + السيتوكينات الالتهابية</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="topic-block">
+        <h3>ثانياً: الوسائط المناعية ومقاومة الأنسولين (<span class="en">Cytokines & Insulin Resistance</span>)</h3>
+        <ul>
+          <li><strong>السيتوكينات المحفزة للالتهاب (<span class="en">Pro-inflammatory Cytokines</span>):</strong> تُفرز خلال أول <span class="num">24 ساعة</span> من الخلايا المناعية وتشمل <span class="en">IL-1</span>، <span class="en">IL-6</span>، <span class="en">TNF-α</span>، و <span class="en">IL-8</span>. يسبب <span class="en">IL-1</span> و <span class="en">TNF-α</span> الحمى عبر التأثير على تحت المهاد (<span class="en">Hypothalamus</span>)، بينما يحفز <span class="en">IL-6</span> الكبد لإنتاج بروتينات الطور الحاد (<span class="en">Acute Phase Proteins</span>) مثل <span class="en">CRP</span> و <span class="en">Fibrinogen</span> (تزداد)، مقابل انخفاض إنتاج <span class="en">Albumin</span> و <span class="en">Transferrin</span> (بروتينات الطور الحاد السلبية).</li>
+          <li><strong>ارتفاع سكر الدم ومقاومة الأنسولين (<span class="en">Postoperative Insulin Resistance</span>):</strong> يرتفع السكر نتيجة تحفيز تحلل الجليكوجين (<span class="en">Glycogenolysis</span>) وتصنيع السكر (<span class="en">Gluconeogenesis</span>) بواسطة الكورتيزول والكاتيكولامينات، مع فشل الأنسجة المحيطية في الاستجابة للأنسولين. تستمر مقاومة الأنسولين لمدة <span class="num">أسبوعين (2 weeks)</span> بعد جراحة البطن العليا، ويتصرف المريض وكأنه مصاب بالسكري من النوع الثاني (<span class="en">Type II DM</span>).</li>
+          <li><strong>العلاج:</strong> يُعالج ارتفاع السكر بعد العمليات الكبرى عبر <strong>تسريب الأنسولين الوريدي (<span class="en">Intravenous Insulin Infusion</span>)</strong> مما يقلل الوفيات والعدوى.</li>
+        </ul>
+      </div>
+
+      <div class="topic-block">
+        <h3>ثالثاً: هدم البروتينات وتكوين الجسم (<span class="en">Protein Catabolism & Body Composition</span>)</h3>
+        <ul>
+          <li><strong>مخازن البروتين:</strong> العضلات الهيكلية (<span class="en">Skeletal Muscle</span>) هي المخزن الرئيسي للبروتين في الجسم. أثناء طور الهدم، تتحلل بروتينات العضلات لتزويد الكبد بالأحماض الأمينية لتصنيع الجلوكوز وبروتينات الطور الحاد، وأهم حمضين أمينيين يُنقلان من العضلات هما <span class="en">Glutamine</span> (غذاء الخلايا المعوية والمناعية) و <span class="en">Alanine</span>.</li>
+          <li><strong>القاعدة الحسابية للنيتروجين:</strong> كل فقدان مقداره <span class="num">1 gram</span> من النيتروجين في البول يعادل تحلل <span class="num">36 grams</span> من الأنسجة الرطبة (<span class="en">Wet weight lean tissue</span>).</li>
+          <li><strong>المجاعة (<span class="en">Starvation</span>):</strong> يحتاج الدماغ وكريات الدم الحمراء بشكل إلزامي إلى <span class="num">100 g</span> من الجلوكوز يومياً. عند الصيام، يُصنع الجلوكوز من الأحماض الأمينية والغليسرول، وبعد أيام يتكيف الدماغ لاستخدام الأجسام الكيتونية (<span class="en">Ketone bodies</span>) لتقليل هدم العضلات.</li>
+        </ul>
+        <div class="pearl-box">
+          <strong>⚠️ العوامل الخمسة القابلة للتجنب (<span class="en">Avoidable Factors</span>) التي تفاقم الاستجابة الجراحية:</strong><br>
+          1. فقدان السوائل والنزف (يُمنع بتعويض السوائل بدقة).<br>
+          2. انخفاض الحرارة (<span class="en">Hypothermia</span>): حتى الانخفاض الطفيف يضاعف اضطرابات نظم القلب <span class="num">2–3 مرات</span> (يُمنع بتدفئة المريض والسوائل).<br>
+          3. الوذمة النسيجية (<span class="en">Tissue Oedema</span>): ناتجة عن الإفراط في إعطاء السوائل الوريدية.<br>
+          4. المجاعة (<span class="en">Starvation</span>): تُمنع بتقليل الصيام قبل الجراحة وإعطاء مشروبات كربوهيدراتية والتغذية المبكرة.<br>
+          5. قلة الحركة (<span class="en">Immobility</span>): تُمنع بالتسكين فوق الجافية (<span class="en">Epidural analgesia</span>) والجراحة التنظيرية (<span class="en">Laparoscopy</span>) والحركة المبكرة.
+        </div>
+      </div>
+    </section>
+
+    <!-- LECTURE 3 -->
+    <section class="lec-section" data-lec="3">
+      <div class="lec-header">
+        <h2>المحاضرة 3: العلاج بالسوائل والتغذية (<span class="en">Fluid Therapy & Nutrition</span>)</h2>
+      </div>
+
+      <div class="topic-block">
+        <h3>أولاً: تقييم الحالة التغذوية (<span class="en">Nutritional Assessment</span>)</h3>
+        <p>سوء التغذية قبل الجراحة يزيد من خطر فشل التئام الجروح، تسرب المفاغرات (<span class="en">Anastomotic leak</span>)، والعدوى.</p>
+        <ul>
+          <li><strong>حقيقة الألبومين (<span class="en">Serum Albumin</span>):</strong> الألبومين <strong>ليس مقياساً للحالة التغذوية</strong> لأنه يتأثر بالالتهاب وتوزيع السوائل؛ بل إن انخفاضه تحت <span class="num">&lt; 30 g/L</span> يُعد مؤشراً للإنذار السيئ (<span class="en">Poor prognosis indicator</span>).</li>
+          <li><strong>المعايير السريرية الدقيقة لسوء التغذية:</strong>
+            <br>• فقدان وزن غير مقصود يتجاوز <span class="num">&gt; 10%</span> من وزن الجسم خلال <span class="num">6 أشهر</span>.
+            <br>• مؤشر كتلة الجسم (<span class="en">BMI</span>): أقل من <span class="num">&lt; 18.5</span> يعني ضعف تغذية، وأقل من <span class="num">&lt; 15</span> يرتبط بمعدل وفيات مرتفع جداً.
+            <br>• قياسات سريرية أخرى: محيط منتصف العضد (<span class="en">Mid-arm circumference</span>)، سماكة طية الجلد (<span class="en">Triceps skinfold thickness</span>)، وقوة قبضة اليد (<span class="en">Handgrip dynamometry</span>).</li>
+        </ul>
+      </div>
+
+      <div class="topic-block">
+        <h3>ثانياً: تراكيز المحاليل الوريدية الأساسية (<span class="en">IV Fluids Composition</span>)</h3>
+        <p>يجب حفظ التراكيز الشاردية (<span class="en">mmol/L</span>) للمحاليل الأكثر استخداماً في الردهات الجراحية:</p>
+        <div class="table-wrap">
+          <table>
+            <tr>
+              <th>المحلول (<span class="en">mmol/L</span>)</th>
+              <th><span class="en">Na+</span></th>
+              <th><span class="en">K+</span></th>
+              <th><span class="en">Ca+2</span></th>
+              <th><span class="en">Cl-</span></th>
+              <th><span class="en">Lactate</span></th>
+            </tr>
+            <tr>
+              <td><strong><span class="en">Hartmann's Solution</span> (Ringer Lactate)</strong></td>
+              <td><span class="num">131</span></td>
+              <td><span class="num">5</span></td>
+              <td><span class="num">2</span></td>
+              <td><span class="num">111</span></td>
+              <td><span class="num">29</span></td>
+            </tr>
+            <tr>
+              <td><strong><span class="en">Normal Saline (0.9% NaCl)</span></strong></td>
+              <td><span class="num">154</span></td>
+              <td>0</td>
+              <td>0</td>
+              <td><span class="num">154</span></td>
+              <td>0</td>
+            </tr>
+            <tr>
+              <td><strong><span class="en">Dextrose Saline (4% / 0.18%)</span></strong></td>
+              <td><span class="num">30</span></td>
+              <td>0</td>
+              <td>0</td>
+              <td><span class="num">30</span></td>
+              <td>0</td>
+            </tr>
+            <tr>
+              <td><strong><span class="en">5% Dextrose</span></strong></td>
+              <td>0</td>
+              <td>0</td>
+              <td>0</td>
+              <td>0</td>
+              <td>0</td>
+            </tr>
+          </table>
+        </div>
+        <ul>
+          <li><strong>قاعدة التعويض:</strong> لتعويض السوائل المفقودة من الجهاز الهضمي (القيء، الإسهال، أنبوب المعدة)، يُستخدم محلول <span class="en">Normal Saline (0.9%)</span> مع إضافة البوتاسيوم (<span class="en">K+</span>)، لأن الإفراط في <span class="en">Normal Saline</span> وحده يسبب حماضاً استقلابياً مفرط الكلور (<span class="en">Hyperchloraemic acidosis</span>).</li>
+        </ul>
+      </div>
+
+      <div class="topic-block">
+        <h3>ثالثاً: المتطلبات التغذوية اليومية (<span class="en">Daily Nutritional Requirements</span>)</h3>
+        <ul>
+          <li><strong>الطاقة (<span class="en">Energy</span>):</strong> <span class="num">20 – 30 kcal/kg/day</span>.</li>
+          <li><strong>الجلوكوز الإلزامي (<span class="en">Obligatory Glucose</span>):</strong> <span class="num">2 g/kg/day</span> لتغذية الجهاز العصبي المركزي وخلايا الدم.</li>
+          <li><strong>النيتروجين (<span class="en">Nitrogen</span>):</strong> للمريض المستقر <span class="num">0.10 – 0.15 g/kg/day</span>، وترتفع في حالات فرط الأيض (<span class="en">Hypermetabolic states</span>) إلى <span class="num">0.20 – 0.25 g/kg/day</span>.</li>
+          <li><strong>فيتامين C (<span class="en">Ascorbic Acid</span>):</strong> يُعطى بجرعة <span class="num">60 – 80 mg/day</span> بعد الجراحة لدوره الأساسي في تصنيع الكولاجين والتئام الجروح.</li>
+        </ul>
+        <div class="pearl-box">
+          <strong>💡 قواعد ذهبية في التغذية:</strong><br>
+          • <strong>الإفراط في التغذية (<span class="en">Overfeeding</span>)</strong> هو السبب الأكثر شيوعاً للمضاعفات، حيث يؤدي إعطاء سعرات زائدة إلى ترسب الدهون في الكبد (<span class="en">Fatty liver</span>)، احتباس السوائل، وزيادة إنتاج <span class="en">CO2</span> مما يصعّب فطام المريض عن جهاز التنفس الصناعي.<br>
+          • استخدام مصدر طاقة مزدوج (<span class="en">Dual energy: Glucose + Fat</span>) يقلل هذه المضاعفات بشكل ملحوظ.
+        </div>
+      </div>
+    </section>
+
+    <!-- LECTURE 4 -->
+    <section class="lec-section" data-lec="4">
+      <div class="lec-header">
+        <h2>المحاضرة 4: عواقب استئصال الأمعاء والتغذية الاصطناعية (<span class="en">Intestinal Resection & TPN</span>)</h2>
+      </div>
+
+      <div class="topic-block">
+        <h3>أولاً: فسلجة الامتصاص ومتلازمة الأمعاء القصيرة (<span class="en">Short Bowel Syndrome</span>)</h3>
+        <ul>
+          <li><strong>الحد الحرج للطول:</strong> يتراوح طول الأمعاء الدقيقة الطبيعي بين 300–600 سم. إذا تبقى أقل من <span class="num">&lt; 150 cm</span> من الأمعاء الدقيقة بعد الاستئصال، يدخل المريض في <strong>متلازمة الأمعاء القصيرة (<span class="en">Short Bowel Syndrome</span>)</strong> والتي تتميز بالإسهال الشديد، الجفاف، وسوء الامتصاص.</li>
+          <li><strong>مقارنة الصائم (<span class="en">Jejunum</span>) مع اللفائفي (<span class="en">Ileum</span>):</strong>
+            <br>• <strong>استئصال الصائم (<span class="en">Jejunal resection</span>):</strong> لا يسبب خللاً تغذوياً دائماً لأن اللفائفي والقولون يمتلكان قدرة عالية على التكيف (<span class="en">Adaptation</span>) وزيادة الامتصاص.
+            <br>• <strong>استئصال اللفائفي (<span class="en">Ileal resection</span>):</strong> اللفائفي هو المكان الوحيد لامتصاص <strong>فيتامين B12</strong> و<strong>الأملاح الصفراوية (<span class="en">Bile salts</span>)</strong>. استئصال أكثر من <span class="num">&gt; 100 cm</span> من اللفائفي الانتهائي يؤدي إلى:
+            <br>1. فقر دم ضخم الأرومات (<span class="en">Megaloblastic anaemia</span>) يتطلب حقن <span class="en">Vitamin B12</span> مدى الحياة.
+            <br>2. فقدان الأملاح الصفراوية مع البراز مما يسبب إسهالاً دهنياً (<span class="en">Steatorrhoea</span>) وسوء امتصاص الفيتامينات الذائبة في الدهون (<span class="en">A, D, E, K</span>). يُعالج بتقليل الدهون وإعطاء <span class="en">Medium-chain triglycerides (MCT)</span> ودواء <span class="en">Cholestyramine</span> (الذي يربط الأملاح الصفراوية في القولون ليمنع تهيج الغشاء المخاطي).</li>
+          <li><strong>دور القولون (<span class="en">Colon</span>):</strong> يمتص القولون أكثر من <span class="num">&gt; 90%</span> من الماء والأملاح الواصلة إليه، وتقوم البكتيريا فيه بتخمير الكربوهيدرات لإنتاج الأحماض الدهنية قصيرة السلسلة (<span class="en">Short-Chain Fatty Acids - SCFAs</span>) التي تغذي خلايا القولون وتزيد امتصاص الصوديوم والماء.</li>
+          <li><strong>الثلاثية الشهيرة لمضاعفات <span class="en">Short Bowel Syndrome</span>:</strong>
+            <br>1. القرحة الهضمية (<span class="en">Peptic ulceration</span>) بسبب فرط إفراز حمض المعدة (<span class="en">Gastric hypersecretion</span>).
+            <br>2. حصى المرارة (<span class="en">Cholelithiasis</span>) بسبب نقص الأملاح الصفراوية.
+            <br>3. حصى الكلى الأوكسالية (<span class="en">Hyperoxaluria & Renal stones</span>) لأن الدهون غير الممتصة ترتبط بالكالسيوم في الأمعاء، فيبقى الأوكسالات حراً ويُمتص بكثرة ليترسب في الكلى.</li>
+        </ul>
+      </div>
+
+      <div class="topic-block">
+        <h3>ثانياً: التغذية المعوية (<span class="en">Enteral Nutrition</span>)</h3>
+        <p><strong>القاعدة الذهبية:</strong> "إذا كانت الأمعاء تعمل، استخدمها" (<span class="en">If the gut works, use it</span>)، لأن التغذية المعوية تحافظ على سلامة الغشاء المخاطي للأمعاء وتمنع انتقال البكتيريا (<span class="en">Bacterial translocation</span>) وأرخص وأكثر أماناً من التغذية الوريدية.</p>
+        <ul>
+          <li><strong>توقيت البدء:</strong> تُبدأ التغذية الاصطناعية إذا لم يتمكن المريض من تناول طعام كافٍ لمدة <span class="num">5 أيام</span> (أو أبكر في المرضى الذين يعانون أصلاً من سوء تغذية).</li>
+          <li><strong>طرق التغذية المعوية:</strong>
+            <br>• <strong>الأنبوب الأنفي المعدي (<span class="en">NGT - Fine-bore</span>):</strong> للاستخدام قصير الأمد (أقل من 4 أسابيع).
+            <br>• <strong>فغر المعدة بالمنظار (<span class="en">PEG - Percutaneous Endoscopic Gastrostomy</span>):</strong> يُفضل على <span class="en">NGT</span> إذا زادت مدة الحاجة للتغذية عن <span class="num">4 – 6 أسابيع</span> (مثل حالات السكتة الدماغية أو أورام الرأس والرقبة).
+            <br>• <strong>فغر الصائم (<span class="en">Feeding Jejunostomy</span>):</strong> يُوضع أثناء عمليات المعدة أو المريء أو البنكرياس الكبرى.</li>
+        </ul>
+      </div>
+
+      <div class="topic-block">
+        <h3>ثالثاً: التغذية الوريدية الكاملة (<span class="en">Total Parenteral Nutrition - TPN</span>)</h3>
+        <ul>
+          <li><strong>دواعي الاستخدام:</strong> فشل الأمعاء التام (<span class="en">Intestinal failure</span>) مثل الناسور المعوي عالي النتاج (<span class="en">High-output enterocutaneous fistula</span>)، انسداد الأمعاء، التهاب البنكرياس النخري الشديد، أو متلازمة الأمعاء القصيرة.</li>
+          <li><strong>طرق الإعطاء:</strong>
+            <br>• <strong>الوريد المحيطي (<span class="en">Peripheral TPN</span>):</strong> يستخدم محاليل منخفضة الأسمولية ويكفي لمدة تصل إلى <span class="num">أسبوعين (2 weeks)</span> فقط بسبب خطر التهاب الوريد الخثاري (<span class="en">Thrombophlebitis</span>).
+            <br>• <strong>الوريد المركزي (<span class="en">Central TPN</span>):</strong> عبر الوريد تحت الترقوة (<span class="en">Subclavian</span>) أو الوداجي الباطن (<span class="en">Internal jugular</span>) ليصل طرف القسطرة إلى الجزء البعيد من الوريد الأجوف العلوي (<span class="en">Distal SVC</span>).</li>
+        </ul>
+        <div class="pearl-box">
+          <strong>⚠️ اشتراط إلزامي قبل بدء TPN:</strong><br>
+          يجب إجراء <strong>أشعة الصدر (<span class="en">Post-insertion CXR</span>)</strong> بعد تركيب القسطرة المركزية وقبل ضخ أي محلول غذائي، وذلك لسببين:<br>
+          1. التأكد من وجود طرف القسطرة في المكان الصحيح (<span class="en">Distal SVC</span>).<br>
+          2. نفي حدوث استرواح الصدر (<span class="en">Pneumothorax</span>) أو تدمي الصدر (<span class="en">Haemothorax</span>).<br>
+          • <strong>متلازمة إعادة التغذية (<span class="en">Refeeding Syndrome</span>):</strong> تحدث عند إطعام مريض جائع بسرعة، وتسبب هبوطاً خطيراً في الفوسفات (<span class="en">Hypophosphataemia</span>)، البوتاسيوم، والمغنيسيوم.
+        </div>
+      </div>
+    </section>
+
+    <!-- LECTURE 5 -->
+    <section class="lec-section" data-lec="5">
+      <div class="lec-header">
+        <h2>المحاضرة 5: التقييم المبكر وعلاج الإصابات الشديدة (<span class="en">Severe Trauma - ATLS</span>)</h2>
+      </div>
+
+      <div class="topic-block">
+        <h3>أولاً: المسح الأولي المعدل (<span class="en">CABCDE Primary Survey</span>)</h3>
+        <p>في الإصابات الحربية وحوادث السير العنيفة، تم تعديل تسلسل <span class="en">ABCDE</span> ليصبح <span class="en">CABCDE</span>:</p>
+        <ul>
+          <li><strong><span class="en">C - Catastrophic External Haemorrhage</span>:</strong> السيطرة الفورية على النزف الخارجي المهدد للحياة (مثل بتر الأطراف) <strong>تسبق تأمين مجرى الهواء</strong>، وتتم بالضغط المباشر، الضمادات المرقئة (<span class="en">Haemostatic dressings</span>)، أو وضع عاصبة (<span class="en">Tourniquet</span>) أعلى الجرح مع <strong>ضرورة تسجيل وقت وضع العاصبة بدقة</strong>.</li>
+          <li><strong><span class="en">A - Airway with Cervical Spine Protection</span>:</strong> تأمين مجرى الهواء بالتدرج (شفط السوائل، مناورة دفع الفك <span class="en">Jaw thrust</span>، أنبوب فموي بلعومي، ثم الأنبوب الرغامي <span class="en">ETT</span>) مع تثبيت الفقرات العنقية دائماً.</li>
+          <li><strong><span class="en">B - Breathing & Ventilation</span>:</strong> فحص الصدر وكشف الإصابات القاتلة فوراً مثل استرواح الصدر الضاغط (<span class="en">Tension pneumothorax</span> - يُعالج فوراً بتفريغ الهواء بالإبرة ثم أنبوب الصدر دون انتظار الأشعة)، تدمي الصدر الكتلي (<span class="en">Massive haemothorax</span>)، والصدر السائب (<span class="en">Flail chest</span>).</li>
+          <li><strong><span class="en">C - Circulation & Haemorrhage Control</span>:</strong> تقييم النبض والضغط، تركيب قسطرتين وريديتين واسعتين (<span class="en">Two large-bore cannulae</span>)، والبحث عن مصادر النزف الداخلي الخمسة (الصدر، البطن، الحوض، الفخذ، والنزف الخارجي).</li>
+          <li><strong><span class="en">D - Disability</span>:</strong> تقييم مستوى الوعي بمقياس <span class="en">GCS</span> وفحص حدقتي العينين وسكر الدم.</li>
+          <li><strong><span class="en">E - Exposure & Environment</span>:</strong> تعرية المريض بالكامل لفحصه من الخلف والأمام، ثم <strong>تغطيته وتدفئته فوراً</strong> لمنع انخفاض الحرارة.</li>
+        </ul>
+      </div>
+
+      <div class="topic-block">
+        <h3>ثانياً: الإنعاش المتوازن ونقل الدم الكتلي (<span class="en">Balanced Resuscitation & MTP</span>)</h3>
+        <ul>
+          <li><strong>تجنب السوائل البلورية المفرطة (<span class="en">Avoid Excessive Crystalloids</span>):</strong> ضخ كميات كبيرة من المحاليل الملحية يرفع الضغط بشكل كاذب فيفكك الخثرات المتكونة، ويسبب تخفيف عوامل التخثر (<span class="en">Dilutional coagulopathy</span>)، انخفاض الحرارة، ووذمة الرئة (<span class="en">ARDS</span>). لذلك نعتمد مبدأ <strong>الإنعاش منخفض الضغط المسموح به (<span class="en">Permissive Hypotension</span>)</strong> لحين السيطرة الجراحية على النزف (باستثناء إصابات الدماغ التي تتطلب ضغطاً كافياً لتروية الدماغ).</li>
+          <li><strong>بروتوكول نقل الدم الكتلي (<span class="en">Massive Transfusion Protocol</span>):</strong> يُعطى الدم ومشتقاته بنسبة ثابتة <span class="num">1 : 1 : 1</span> (<span class="en">Packed RBC : Fresh Frozen Plasma : Platelets</span>) مع استخدام أجهزة تدفئة الدم (<span class="en">Fluid warmers</span>).</li>
+          <li><strong>دواء <span class="en">Tranexamic Acid (TXA)</span>:</strong> يمنع تحلل الخثرات (<span class="en">Antifibrinolytic</span>). يُعطى بجرعة <span class="num">1 g</span> وريدياً خلال <span class="num">10 دقائق</span>، يتبعها <span class="num">1 g</span> تسريباً خلال <span class="num">8 ساعات</span>. يشترط إعطاؤه <strong>خلال أول <span class="num">3 ساعات</span> من الإصابة</strong> لأي مصاب لديه اشتباه بنزف مهم (ضغط انقباضي <span class="num">&lt; 110 mmHg</span> أو نبض <span class="num">&gt; 110/min</span>).</li>
+          <li><strong>الفحوصات التشخيصية:</strong> فحص السونار السريع (<span class="en">FAST</span>) يكشف السوائل الحرة في البطن والتامور، بينما يُعد التصوير المقطعي الشامل للجسم (<span class="en">Whole Body CT - WBCT</span>) الفحص الذهبي (<span class="en">Gold standard</span>) للمرضى المستقرين نسبياً.</li>
+        </ul>
+      </div>
+
+      <div class="topic-block">
+        <h3>ثالثاً: جراحة السيطرة على الضرر (<span class="en">Damage Control Surgery - DCS</span>)</h3>
+        <p>في المصابين بحالة حرجة، إجراء جراحة طويلة لإصلاح كل شيء دفعة واحدة يؤدي إلى الوفاة بسبب <strong>ثالوث الموت (<span class="en">Triad of Death</span>)</strong>: الحماض (<span class="en">Acidosis</span>)، اعتلال التخثر (<span class="en">Coagulopathy</span>)، وانخفاض الحرارة (<span class="en">Hypothermia</span>).</p>
+        <ul>
+          <li><strong>خطوات <span class="en">DCS</span>:</strong>
+            <br>1. عملية سريعة ومختصرة (أقل من ساعة) لإيقاف النزف وحشو البطن بالشاش (<span class="en">Packing</span>) والسيطرة على تلوث الأمعاء دون إجراء مفاغرات، مع إغلاق مؤقت للبطن (<span class="en">Laparostomy</span>).
+            <br>2. نقل المريض للعناية المركزة (<span class="en">ICU</span>) لتصحيح الحماض والتدفئة ونقل الدم.
+            <br>3. العودة للعمليات بعد 24–48 ساعة لإزالة الشاش وإجراء الإصلاح النهائي.</li>
+          <li><strong>دور اللاكتات الوريدي (<span class="en">Venous Lactate</span>):</strong> يعكس تروية الأنسجة؛ إذا كان <span class="num">&lt; 2 mmol/L</span> فالمريض مستقر ويصلح للجراحة النهائية المبكرة (<span class="en">Early Total Care</span>)، أما إذا كان <span class="num">&gt; 3 mmol/L</span> فيدل على نقص تروية مستمر ويستدعي المزيد من الإنعاش أو اللجوء إلى <span class="en">DCS</span>.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- LECTURE 6 -->
+    <section class="lec-section" data-lec="6">
+      <div class="lec-header">
+        <h2>المحاضرة 6: الأكياس، القرح، والناسور (<span class="en">Cysts, Ulcer, Sinus & Fistula</span>)</h2>
+      </div>
+
+      <div class="topic-block">
+        <h3>أولاً: الأكياس الحقيقية والكاذبة (<span class="en">True vs False Cysts</span>)</h3>
+        <ul>
+          <li><strong>الكيس الحقيقي (<span class="en">True Cyst</span>):</strong> تجويف مغلق يحتوي على سائل أو مادة شبه صلبة، ومبطن من الداخل بظهارة (<span class="en">Epithelium</span>) أو بطانة (<span class="en">Endothelium</span>)، مثل الكيس الدهني (<span class="en">Epidermoid/Sebaceous cyst</span>) والكيس الدرقي اللساني (<span class="en">Thyroglossal cyst</span>).</li>
+          <li><strong>الكيس الكاذب (<span class="en">False Cyst / Pseudocyst</span>):</strong> تجمع سائل محاط بجدار من النسيج الليفي أو الحبيبي <strong>غير مبطن بظهارة</strong>، وأشهر مثال له هو <strong>الكيس الكاذب للبنكرياس (<span class="en">Pancreatic pseudocyst</span>)</strong> الذي يتكون في الكيس الصغير (<span class="en">Lesser sac</span>) بعد التهاب البنكرياس الحاد.</li>
+        </ul>
+      </div>
+
+      <div class="topic-block">
+        <h3>ثانياً: الفحص السريري للقرحة (<span class="en">Clinical Examination of an Ulcer</span>)</h3>
+        <p>القرحة (<span class="en">Ulcer</span>) هي انقطاع في استمرارية النسيج الظهاري (الجلد أو الغشاء المخاطي). أهم ما يميز القرحة سريرياً هو <strong>شكل حوافها (<span class="en">Edges</span>)</strong>:</p>
+        <div class="table-wrap">
+          <table>
+            <tr>
+              <th>شكل الحافة (<span class="en">Edge</span>)</th>
+              <th>الوصف التشريحي</th>
+              <th>المرض المميز (<span class="en">Diagnosis</span>)</th>
+            </tr>
+            <tr>
+              <td><strong><span class="en">Sloping Edge</span></strong></td>
+              <td>حافة مائلة بلطف نحو القاعدة (ظهارة جديدة تنمو للداخل)</td>
+              <td>قرحة ملتئمة (<span class="en">Healing ulcer</span>) مثل القرحة الوريدية الملتئمة</td>
+            </tr>
+            <tr>
+              <td><strong><span class="en">Punched-out Edge</span></strong></td>
+              <td>حافة عمودية مقطوعة بزاوية قائمة كأنها حُفرت بثاقب</td>
+              <td>الزهري (<span class="en">Syphilitic gumma</span>) أو القرحة العصبية/الإقفارية (<span class="en">Trophic / Ischaemic ulcer</span>)</td>
+            </tr>
+            <tr>
+              <td><strong><span class="en">Undermined Edge</span></strong></td>
+              <td>تآكل النسيج تحت الجلد أوسع من فتحة الجلد (حافة متدلية)</td>
+              <td>قرحة السل (<span class="en">Tuberculous - TB ulcer</span>)</td>
+            </tr>
+            <tr>
+              <td><strong><span class="en">Rolled Edge</span></strong></td>
+              <td>حافة مرتفعة، مستديرة، ولؤلؤية المظهر (<span class="en">Pearly</span>)</td>
+              <td>سرطان الخلايا القاعدية (<span class="en">Basal Cell Carcinoma - BCC / Rodent ulcer</span>)</td>
+            </tr>
+            <tr>
+              <td><strong><span class="en">Everted Edge</span></strong></td>
+              <td>حافة مقلوبة للخارج ومتضخمة بشكل غير منتظم</td>
+              <td>سرطان الخلايا الحرشفية (<span class="en">Squamous Cell Carcinoma - SCC</span>) أو سرطان القولون</td>
+            </tr>
+          </table>
+        </div>
+        <ul>
+          <li><strong>لون الإفرازات (<span class="en">Discharge</span>):</strong> الإفرازات القيحية ذات اللون <strong>الأزرق المخضر (<span class="en">Blue-green</span>)</strong> تشير بوضوح إلى عدوى بكتيريا <span class="en">Pseudomonas pyocyaneus</span>.</li>
+        </ul>
+      </div>
+
+      <div class="topic-block">
+        <h3>ثالثاً: الجيب (<span class="en">Sinus</span>) والناسور (<span class="en">Fistula</span>)</h3>
+        <ul>
+          <li><strong>الجيب (<span class="en">Sinus</span>):</strong> مسار غير طبيعي مسدود النهاية (<span class="en">Blind-ending tract</span>) مبطن بنسيج حبيبي، يمتد من الأنسجة العميقة ليفتح على سطح ظهاري واحد (مثل <span class="en">Pilonidal sinus</span>).</li>
+          <li><strong>الناسور (<span class="en">Fistula</span>):</strong> اتصال غير طبيعي بين <strong>سطحين ظهاريين</strong> (مثل بين الأمعاء والجلد <span class="en">Enterocutaneous</span>، أو بين المستقيم والمهبل <span class="en">Rectovaginal</span>).</li>
+          <li><strong>التشخيص:</strong> يتم بحقن صبغة ذائبة في الماء (<span class="en">Water-soluble contrast</span>) تحت التنظير الشعاعي فيما يُعرف بـ <span class="en">Sinogram</span> أو <span class="en">Fistulogram</span> لتحديد مسار القناة ونهايتها.</li>
+        </ul>
+        <div class="pearl-box">
+          <strong>📌 الأسباب السبعة لاستمرار الجيب أو الناسور وعدم التئامه:</strong><br>
+          1. وجود جسم غريب أو نسيج ميت (<span class="en">Foreign body / Necrotic tissue / Sequestrum</span>).<br>
+          2. سوء التصريف أو عدم كفايته (<span class="en">Inadequate drainage</span>).<br>
+          3. انسداد اللمعة البعيدة للعضو (<span class="en">Distal obstruction</span>) كما في انسداد الأمعاء أسفل الناسور.<br>
+          4. تبطن جدار المسار بظهارة (<span class="en">Epithelialization of the tract</span>).<br>
+          5. تليف شديد في الجدار يمنع انكماشه (<span class="en">Dense fibrosis</span>).<br>
+          6. وجود عدوى مزمنة نوعية مثل السل (<span class="en">TB</span>) أو الفطريات الشعاعية (<span class="en">Actinomycosis</span>).<br>
+          7. وجود ورم خبيث (<span class="en">Malignancy</span>) أو تعرض المنطقة للعلاج الإشعاعي.
+        </div>
+      </div>
+    </section>
+
+    <!-- LECTURE 7 -->
+    <section class="lec-section" data-lec="7">
+      <div class="lec-header">
+        <h2>المحاضرة 7: شقوق جدار البطن والخيوط الجراحية (<span class="en">Abdominal Incisions & Sutures</span>)</h2>
+      </div>
+
+      <div class="topic-block">
+        <h3>أولاً: مبادئ الشق الجراحي وأنواعه (<span class="en">Abdominal Incisions</span>)</h3>
+        <ul>
+          <li><strong>خطوط لانغر (<span class="en">Langer's Lines</span>):</strong> تمثل اتجاه ألياف الكولاجين في الأدمة. الشق الموازي لهذه الخطوط يعطي أفضل نتيجة تجميلية وأقل ندبة (<span class="en">Minimal scarring</span>)، بينما الشق العمودي عليها يتعرض للشد ويتوسع.</li>
+          <li><strong>الشق الناصف (<span class="en">Midline Incision</span>):</strong> يمر عبر الخط الأبيض (<span class="en">Linea alba</span>). <strong>ميزاته:</strong> سريع جداً، قليل النزف (منطقة قليلة التروية)، لا يقطع أي عضلات أو أعصاب، ويمكن توسيعه بسهولة للأعلى أو الأسفل. <strong>عيبه:</strong> احتمالية أعلى قليلاً للفتق الجراحي (<span class="en">Incisional hernia</span>) مقارنة بالشقوق المستعرضة.</li>
+          <li><strong>الشق جانب الناصف (<span class="en">Paramedian Incision</span>):</strong> يُجرى موازياً للخط الناصف بمقدار 2–5 سم. <strong>عيبه الرئيسي:</strong> عند إزاحة العضلة المستقيمة للوحشي أو شقها، يقطع التعصيب والتروية القادمة من الوحشي مما يؤدي إلى <strong>ضمور وضعف الجزء الإنسي من عضلة <span class="en">Rectus abdominis</span></strong>.</li>
+          <li><strong>الشقوق المتخصصة الأخرى:</strong>
+            <br>• <strong><span class="en">Kocher's Subcostal Incision</span>:</strong> تحت الحافة الضلعية اليمنى لاستئصال المرارة (<span class="en">Open cholecystectomy</span>)، وتحت اليسرى لاستئصال الطحال.
+            <br>• <strong><span class="en">McBurney's (Grid-iron) Incision</span>:</strong> شق مائل لاستئصال الزائدة الدودية، يُجرى عند <strong>نقطة ماكبيرني</strong> الواقعة عند التقاء الثلث الوحشي بالثلثين الإنسيين (<span class="num">2/3 المسافة</span>) من الخط الواصل بين السرة والشوكة الحرقفية الأمامية العلوية (<span class="en">ASIS</span>).
+            <br>• <strong><span class="en">Pfannenstiel Incision</span>:</strong> شق مستعرض فوق العانة، ممتاز تجميلياً ويُستخدم في العمليات القيصرية (<span class="en">Caesarean section</span>) وجراحة الحوض والمثانة.</li>
+        </ul>
+      </div>
+
+      <div class="topic-block">
+        <h3>ثانياً: الخيوط الجراحية والإبر (<span class="en">Sutures & Surgical Needles</span>)</h3>
+        <div class="table-wrap">
+          <table>
+            <tr>
+              <th>نوع الخيط</th>
+              <th>الخصائص والمزايا</th>
+              <th>العيوب والاستخدامات</th>
+            </tr>
+            <tr>
+              <td><strong>أحادي الخيط (<span class="en">Monofilament</span>)</strong><br>مثل: <span class="en">Prolene, PDS, Nylon</span></td>
+              <td>أملس، ينزلق بسهولة عبر الأنسجة، لا يؤوي البكتيريا (يقلل العدوى)</td>
+              <td>صعب العقد ويتطلب عقداً أكثر، قد ينقطع إذا أُمسك بالملقط بقوة. المثالي للأوعية الدموية والجلد</td>
+            </tr>
+            <tr>
+              <td><strong>متعدد الخيوط / مجدول (<span class="en">Multifilament / Braided</span>)</strong><br>مثل: <span class="en">Vicryl, Silk</span></td>
+              <td>مرن، سهل التعامل والعقد، عقدته ثابتة جداً</td>
+              <td>يسبب احتكاكاً أكبر بالأنسجة، وقد تأوي البكتيريا بين أليافه (ممنوع في الأوعية الدموية)</td>
+            </tr>
+          </table>
+        </div>
+        <ul>
+          <li><strong>قواعد اختيار الخيط حسب العضو:</strong>
+            <br>• <strong>المسالك البولية والصفراوية (<span class="en">Urinary & Biliary tracts</span>):</strong> يجب استخدام خيوط <strong>قابلة للامتصاص (<span class="en">Absorbable</span>)</strong> مثل <span class="en">Vicryl</span> أو <span class="en">PDS</span>، لأن الخيوط غير القابلة للامتصاص تعمل كنواة لتكون الحصى (<span class="en">Stone formation</span>).
+            <br>• <strong>الأوعية الدموية (<span class="en">Vascular anastomosis</span>):</strong> يجب استخدام خيوط <strong>غير قابلة للامتصاص أحادية الخيط (<span class="en">Non-absorbable monofilament</span>)</strong> مثل <span class="en">Polypropylene (Prolene)</span> لتجنب التصاق الصفيحات وتكون الجلطات (<span class="en">Thrombosis</span>) والحفاظ على قوة الشد مدى الحياة.
+            <br>• <strong>امتصاص <span class="en">PDS (Polydioxanone)</span>:</strong> خيط صناعي أحادي الخيط قابل للامتصاص ببطء، يحتفظ بقوة الشد لفترة طويلة ويتم امتصاصه بالكامل خلال <span class="num">180 يوماً</span> (ممتاز لإغلاق اللفافة <span class="en">Fascia</span>).</li>
+          <li><strong>أنواع الإبر الجراحية (<span class="en">Surgical Needles</span>):</strong>
+            <br>• <strong>الإبرة المدورة (<span class="en">Round-bodied / Taper point</span>):</strong> تفصل ألياف الأنسجة دون قطعها، وتُستخدم للأنسجة الرقيقة والأحشاء مثل <strong>الأمعاء والأوعية الدموية</strong>.
+            <br>• <strong>الإبرة القاطعة (<span class="en">Cutting / Reverse cutting</span>):</strong> ذات حواف حادة لقطع الأنسجة الكثيفة والقاسية مثل <strong>الجلد واللفافة (<span class="en">Fascia</span>)</strong>.</li>
+        </ul>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- FLASHCARDS SECTION -->
+  <div id="cardsView" class="hidden">
+    <div class="fc-container">
+      <div class="fc-top">
+        <span id="fcCount" style="font-weight:800; color:var(--primary);">بطاقة 1 من 24</span>
+        <span id="fcDone" style="font-weight:800; color:var(--secondary);">المُتقنة: 0</span>
+        <button class="btn outline" onclick="shuffleCards()">🔀 خلط البطاقات</button>
+      </div>
+      <div class="flashcard" id="flashcard" onclick="this.classList.toggle('flipped')">
+        <div class="fc-inner">
+          <div class="fc-front">
+            <span class="fc-badge" id="fcTag">محاضرة 1</span>
+            <h3 id="fcQ" style="font-size:clamp(1.05rem, 2vw, 1.3rem);"></h3>
+            <span class="fc-hint">اضغط على البطاقة لإظهار الإجابة ↻</span>
+          </div>
+          <div class="fc-back">
+            <span class="fc-badge">الإجابة</span>
+            <p id="fcA" style="font-size:clamp(1rem, 1.8vw, 1.2rem); font-weight:700;"></p>
+            <span class="fc-hint">اضغط للعودة للسؤال ↺</span>
+          </div>
+        </div>
+      </div>
+      <div class="btn-row">
+        <button class="btn outline" onclick="prevCard()">→ السابق</button>
+        <button class="btn sec" onclick="markCard()">✔ تم الإتقان</button>
+        <button class="btn" onclick="nextCard()">التالي ←</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUIZ SECTION -->
+  <div id="quizView" class="hidden">
+    <div class="quiz-card">
+      <div style="display:flex; justify-content:space-between; font-weight:800; flex-wrap:wrap; gap:8px;">
+        <span id="qCount">سؤال 1 من 24</span>
+        <span id="qScore" style="color:var(--secondary);">الدرجة: 0</span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="qProg"></div></div>
+      <div id="quizActive">
+        <p id="qLecLabel" style="color:var(--primary); font-weight:700; font-size:0.88rem; margin-bottom:6px;"></p>
+        <h3 id="qText" style="direction:ltr; text-align:left; font-size:1.1rem; margin-bottom:16px; line-height:1.5;"></h3>
+        <div id="qOpts"></div>
+        <div class="exp-box" id="qExp"></div>
+        <div style="margin-top:16px; text-align:left;">
+          <button class="btn hidden" id="nextBtn" onclick="nextQ()">السؤال التالي ←</button>
+        </div>
+      </div>
+      <div id="quizDone" class="hidden" style="text-align:center; padding:24px 10px;">
+        <h2 style="margin-bottom:12px;">انتهى الاختبار! 🎉</h2>
+        <p id="finalScore" style="font-size:1.3rem; font-weight:800; margin-bottom:18px; color:var(--primary);"></p>
+        <button class="btn" onclick="resetQuiz()">إعادة الاختبار</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const cardsData = [
+  { lec: '1', q: 'ما هي مدة مرحلة الصدمة (Ebb Phase) وماذا يحدث لمعدل الأيض (BMR) والنتاج القلبي فيها؟', a: 'تستمر 24 – 48 ساعة، وينخفض فيها معدل الأيض (Decreased BMR) والنتاج القلبي والحرارة مع وجود حماض لاكتيكي.' },
+  { lec: '1', q: 'كم يعادل فقدان 1 غرام من النيتروجين في البول من تحلل الأنسجة الرطبة؟', a: 'يعادل تحلل 36 غرام من الأنسجة الرطبة (Wet weight lean tissue).' },
+  { lec: '1', q: 'ما هما الحمضان الأمينيان الرئيسيان المنقولان من العضلات الهيكلية إلى الكبد أثناء طور الهدم؟', a: 'Glutamine و Alanine.' },
+  { lec: '1', q: 'كم تستمر مقاومة الأنسولين (Insulin Resistance) بعد جراحة البطن العليا؟ وكيف تُعالج؟', a: 'تستمر لمدة أسبوعين (2 weeks)، وتُعالج بتسريب الأنسولين الوريدي (IV insulin infusion).' },
+  { lec: '3', q: 'هل يُعد الألبومين مقياساً للحالة التغذوية؟ وما دلالة انخفاضه تحت 30 g/L؟', a: 'لا، ليس مقياساً للتغذية؛ انخفاضه (< 30 g/L) هو مؤشر للإنذار السيئ (Poor prognosis indicator).' },
+  { lec: '3', q: 'ما هي تراكيز الشوارد (mmol/L) في محلول Hartmann’s Solution؟', a: 'Na+: 131 | K+: 5 | Ca+2: 2 | Cl-: 111 | Lactate: 29.' },
+  { lec: '3', q: 'ما هو الاحتياج اليومي للطاقة والجلوكوز الإلزامي والنيتروجين في المريض المستقر؟', a: 'الطاقة: 20-30 kcal/kg/day | الجلوكوز: 2 g/kg/day | النيتروجين: 0.10-0.15 g/kg/day.' },
+  { lec: '3', q: 'ما هو السبب الأكثر شيوعاً لمضاعفات التغذية الاصطناعية؟ وما فائدة Dual Energy؟', a: 'السبب الأكثر شيوعاً هو الإفراط في التغذية (Overfeeding). المزج بين الجلوكوز والدهون يقلل احتباس السوائل وإنتاج CO2.' },
+  { lec: '4', q: 'ما هو الطول المتبقي من الأمعاء الدقيقة الذي يسبب متلازمة الأمعاء القصيرة (Short Bowel Syndrome)؟', a: 'أقل من 150 سم (< 150 cm).' },
+  { lec: '4', q: 'لماذا يسبب استئصال > 100 cm من اللفائفي (Ileum) إسهالاً دهنياً وحصى كلى أوكسالية؟', a: 'لفقدان الأملاح الصفراوية (الممتصة حصراً في اللفائفي)، فترتبط الدهون غير الممتصة بالكالسيوم ويبقى الأوكسالات حراً ليُمتص ويترسب في الكلى.' },
+  { lec: '4', q: 'متى يُفضل استخدام فغر المعدة بالمنظار (PEG) بدلاً من الأنبوب الأنفي المعدي (NGT)؟', a: 'إذا استمرت الحاجة للتغذية المعوية لأكثر من 4 – 6 أسابيع.' },
+  { lec: '4', q: 'ما هو الفحص الإلزامي بعد تركيب القسطرة الوريدية المركزية وقبل بدء TPN؟ ولماذا؟', a: 'أشعة الصدر (Post-insertion CXR) لنفي استرواح الصدر (Pneumothorax) والتأكد من وجود الطرف في Distal SVC.' },
+  { lec: '5', q: 'في بروتوكول CABCDE للإصابات الشديدة، ماذا يسبق مجرى الهواء (Airway)؟', a: 'السيطرة على النزف الخارجي المهدد للحياة (Catastrophic external haemorrhage) مع تسجيل وقت وضع العاصبة (Tourniquet).' },
+  { lec: '5', q: 'ما هي نسبة نقل الدم في بروتوكول نقل الدم الكتلي (Massive Transfusion Protocol)؟', a: '1 Packed RBC : 1 Fresh Frozen Plasma (FFP) : 1 Platelets.' },
+  { lec: '5', q: 'ما هي جرعة وتوقيت إعطاء دواء Tranexamic Acid في الإصابات؟', a: '1g خلال 10 دقائق ثم 1g خلال 8 ساعات، ويُشترط إعطاؤه خلال أول 3 ساعات من الإصابة (SBP < 110 أو PR > 110).' },
+  { lec: '5', q: 'ما هي مكونات ثالوث الموت (Triad of Death)؟ وما قيمة اللاكتات الوريدي الآمنة للجراحة النهائية؟', a: 'Triad of Death: Acidosis + Coagulopathy + Hypothermia. اللاكتات الآمن للجراحة النهائية: < 2 mmol/L.' },
+  { lec: '6', q: 'ما الفرق بين الكيس الحقيقي (True Cyst) والكيس الكاذب (False Cyst) مع مثال؟', a: 'الحقيقي مبطن بظهارة/بطانة (مثل الكيس الدهني)، والكاذب جداره ليفي غير مبطن بظهارة (مثل Pancreatic pseudocyst).' },
+  { lec: '6', q: 'طابق حواف القرحة التالية: Undermined / Rolled / Everted / Punched-out', a: 'Undermined: السل (TB) | Rolled: BCC | Everted: SCC | Punched-out: الزهري أو القرحة العصبية.' },
+  { lec: '6', q: 'على ماذا يدل خروج إفرازات زرقاء مخضرة (Blue-green discharge) من القرحة؟', a: 'عدوى بكتيريا Pseudomonas pyocyaneus.' },
+  { lec: '6', q: 'ما الفرق بين الجيب (Sinus) والناسور (Fistula)؟ وكيف يُشخصان شعاعياً؟', a: 'Sinus: مسار مسدود النهاية. Fistula: اتصال بين سطحين ظهاريين. يُشخصان بـ Sinogram أو Fistulogram.' },
+  { lec: '7', q: 'ما هو العيب الرئيسي للشق جانب الناصف (Paramedian Incision)؟', a: 'يقطع التعصيب والتروية الوحشية لعضلة Rectus abdominis مما يسبب ضمور الجزء الإنسي منها.' },
+  { lec: '7', q: 'أين تقع نقطة ماكبيرني (McBurney’s Point)؟', a: 'عند التقاء الثلث الوحشي بالثلثين الإنسيين (2/3 المسافة) من السرة إلى ASIS.' },
+  { lec: '7', q: 'ما نوع الخيوط المستخدمة في المسالك البولية/الصفراوية مقابل الأوعية الدموية؟ ولماذا؟', a: 'المسالك: قابلة للامتصاص (لتجنب الحصى). الأوعية: غير قابلة للامتصاص أحادية الخيط (لتجنب التصاق الصفيحات والجلطات).' },
+  { lec: '7', q: 'متى نستخدم الإبرة المدورة (Round-bodied) ومتى نستخدم القاطعة (Cutting)؟', a: 'Round-bodied: للأمعاء والأوعية الدموية (تفصل الألياف). Cutting: للجلد واللفافة Fascia.' }
+];
+
+const quizData = [
+  { lec: '1', q: 'During the catabolic flow phase following major trauma, loss of 1 gram of urinary nitrogen corresponds to the breakdown of how much wet weight lean tissue?', opts: ['10 g', '24 g', '36 g', '50 g'], ans: 2, exp: 'فقدان 1 غم من النيتروجين في البول يعادل تحلل 36 غم من الأنسجة الرطبة (Wet weight lean tissue).' },
+  { lec: '1', q: 'Which of the following characterizes the EBB phase of the metabolic response to injury?', opts: ['Hypermetabolism and increased cardiac output', 'Lasts 24–48 hours with decreased BMR and hypovolaemia', 'Lasts 3–10 days with marked protein anabolism', 'Driven primarily by insulin hypersecretion'], ans: 1, exp: 'مرحلة Ebb تستمر 24-48 ساعة وتتسم بانخفاض معدل الأيض (BMR) ونقص الحجم وانخفاض النتاج القلبي والحرارة.' },
+  { lec: '1', q: 'Postoperative insulin resistance following routine upper abdominal surgery typically persists for:', opts: ['24 hours', '3 days', '2 weeks', '6 weeks'], ans: 2, exp: 'مقاومة الأنسولين بعد جراحة البطن العليا تستمر لمدة أسبوعين (2 weeks) وتعالج بتسريب الأنسولين الوريدي.' },
+  { lec: '1', q: 'Even mild perioperative hypothermia increases the risk of postoperative cardiac arrhythmias by:', opts: ['2 to 3-fold', '5 to 6-fold', '10-fold', 'Has no effect on arrhythmias'], ans: 0, exp: 'انخفاض الحرارة الطفيف يضاعف اضطرابات نظم القلب بعد الجراحة بمقدار مرتين إلى ثلاث مرات.' },
+  
+  { lec: '3', q: 'Which statement regarding serum albumin in nutritional assessment is CORRECT?', opts: ['It is the most accurate marker of acute malnutrition', 'A level < 30 g/L is an indicator of poor prognosis rather than nutritional status', 'It rises sharply during acute inflammation', 'Normal levels exclude severe protein-energy malnutrition'], ans: 1, exp: 'الألبومين ليس مقياساً للحالة التغذوية، بل انخفاضه تحت 30 g/L يمثل مؤشر إنذار سيئ (Poor prognosis).' },
+  { lec: '3', q: 'What is the lactate concentration (mmol/L) in Hartmann’s solution?', opts: ['5 mmol/L', '15 mmol/L', '29 mmol/L', '111 mmol/L'], ans: 2, exp: 'يحتوي محلول Hartmann’s على 29 mmol/L من اللاكتات (و 131 صوديوم، 5 بوتاسيوم، 2 كالسيوم، 111 كلوريد).' },
+  { lec: '3', q: 'What is the obligatory daily glucose requirement to meet the needs of the CNS and haematopoietic cells?', opts: ['0.5 g/kg/day', '2 g/kg/day', '5 g/kg/day', '10 g/kg/day'], ans: 1, exp: 'الاحتياج الإلزامي من الجلوكوز للجهاز العصبي المركزي وخلايا الدم هو 2 g/kg/day.' },
+  { lec: '3', q: 'What is the single most common cause of complications during enteral or parenteral nutritional support?', opts: ['Underfeeding', 'Overfeeding', 'Vitamin C toxicity', 'Hypoglycaemia'], ans: 1, exp: 'الإفراط في التغذية (Overfeeding) هو السبب الأكثر شيوعاً للمضاعفات سواء في التغذية المعوية أو الوريدية.' },
+
+  { lec: '4', q: 'Short bowel syndrome typically develops when the remaining length of the small intestine is less than:', opts: ['250 cm', '200 cm', '150 cm', '50 cm'], ans: 2, exp: 'متلازمة الأمعاء القصيرة تحدث عندما يكون الجزء المتبقي من الأمعاء الدقيقة أقل من 150 سم.' },
+  { lec: '4', q: 'Resection of > 100 cm of the terminal ileum requires regular parenteral supplementation of:', opts: ['Vitamin C', 'Vitamin B12', 'Vitamin B1 (Thiamine)', 'Folic acid only'], ans: 1, exp: 'اللفائفي (Ileum) هو المكان الوحيد لامتصاص فيتامين B12 والأملاح الصفراوية، لذا يتطلب استئصاله حقن B12 بانتظام.' },
+  { lec: '4', q: 'When enteral tube feeding is required for a prolonged period exceeding 4–6 weeks, which route is preferred?', opts: ['Conventional wide-bore NGT', 'Percutaneous Endoscopic Gastrostomy (PEG)', 'Peripheral parenteral nutrition', 'Orogastric tube'], ans: 1, exp: 'إذا زادت مدة التغذية المعوية عن 4-6 أسابيع يُفضل أنبوب PEG لتقليل المضاعفات الرضية للأنبوب الأنفي.' },
+  { lec: '4', q: 'Before commencing TPN via a central venous catheter, a post-insertion CXR is mandatory primarily to:', opts: ['Measure cardiac output', 'Exclude pneumothorax and confirm catheter tip in the distal SVC', 'Assess pulmonary oedema', 'Check gastric emptying'], ans: 1, exp: 'أشعة الصدر بعد القسطرة المركزية ضرورية لنفي استرواح الصدر (Pneumothorax) والتأكد من وجود الطرف في Distal SVC.' },
+
+  { lec: '5', q: 'According to the CABCDE primary survey in severe trauma, what takes absolute priority even before airway management?', opts: ['Cervical spine X-ray', 'Control of exsanguinating external haemorrhage', 'Insertion of two large-bore IV cannulae', 'FAST ultrasound scan'], ans: 1, exp: 'السيطرة على النزف الخارجي المهدد للحياة (Catastrophic haemorrhage) تسبق إدارة مجرى الهواء.' },
+  { lec: '5', q: 'Tranexamic acid should be administered to trauma patients with suspected significant haemorrhage within how many hours of injury?', opts: ['1 hour', '3 hours', '6 hours', '12 hours'], ans: 1, exp: 'يجب إعطاء Tranexamic acid خلال أول 3 ساعات من الإصابة (1g خلال 10 دقائق ثم 1g خلال 8 ساعات).' },
+  { lec: '5', q: 'In the Massive Transfusion Protocol, packed red cells, fresh frozen plasma, and platelets are transfused in a ratio of:', opts: ['3 : 1 : 1', '2 : 1 : 1', '1 : 1 : 1', '1 : 2 : 2'], ans: 2, exp: 'نسبة نقل الدم الكتلي هي 1 : 1 : 1 (كريات حمراء : بلازما : صفيحات).' },
+  { lec: '5', q: 'Which venous lactate level indicates that a resuscitated trauma patient is physiologically suitable for definitive Early Total Care?', opts: ['< 2 mmol/L', '3.5 mmol/L', '4.0 mmol/L', '> 5 mmol/L'], ans: 0, exp: 'اللاكتات الوريدي الطبيعي (< 2 mmol/L) يشير إلى نجاح الإنعاش وملاءمة المريض للجراحة النهائية، بينما (> 3 mmol/L) يتطلب إنعاشاً إضافياً أو DCS.' },
+
+  { lec: '6', q: 'An ulcer with an "undermined edge" and watery, apple-jelly granulations is characteristic of:', opts: ['Basal cell carcinoma', 'Squamous cell carcinoma', 'Tuberculous (TB) ulcer', 'Syphilitic chancre'], ans: 2, exp: 'الحافة المتآكلة من الداخل (Undermined edge) والإفرازات المائية تميز قرحة السل (TB ulcer).' },
+  { lec: '6', q: 'A rolled, pearly edge is the classic clinical feature of which ulcer?', opts: ['Rodent ulcer (Basal cell carcinoma)', 'Healing venous ulcer', 'Trophic neuropathic ulcer', 'Squamous cell carcinoma'], ans: 0, exp: 'الحافة الملتفة (Rolled edge) تميز سرطان الخلايا القاعدية (BCC / Rodent ulcer)، بينما Everted تميز SCC.' },
+  { lec: '6', q: 'Blue-green purulent discharge from an ulcer indicates infection with:', opts: ['Staphylococcus aureus', 'Pseudomonas pyocyaneus', 'Actinomyces israelii', 'Mycobacterium tuberculosis'], ans: 1, exp: 'اللون الأزرق المخضر للإفرازات يدل على عدوى Pseudomonas pyocyaneus.' },
+  { lec: '6', q: 'A blind-ending tract lined by granulation tissue leading from an epithelial surface into deeper tissue is defined as a:', opts: ['Fistula', 'Sinus', 'True cyst', 'False cyst'], ans: 1, exp: 'الجيب (Sinus) هو مسار مسدود النهاية، أما الناسور (Fistula) فهو اتصال بين سطحين ظهاريين.' },
+
+  { lec: '7', q: 'Which abdominal incision is associated with weakness and atrophy of the rectus abdominis muscle medial to the incision due to denervation?', opts: ['Midline incision', 'Paramedian incision', 'McBurney’s grid-iron incision', 'Pfannenstiel incision'], ans: 1, exp: 'الشق جانب الناصف (Paramedian) يقطع الأعصاب والأوعية القادمة وحشياً مما يسبب ضمور الجزء الإنسي من العضلة.' },
+  { lec: '7', q: 'Why must sutures used in the biliary or urinary tract be absorbable?', opts: ['To increase tensile strength permanently', 'To minimise the risk of stone formation', 'To prevent platelet adherence', 'Because non-absorbable sutures dissolve in bile'], ans: 1, exp: 'تُستخدم الخيوط القابلة للامتصاص في المسالك البولية والصفراوية لتقليل خطر تكون الحصى حول الخيط.' },
+  { lec: '7', q: 'Which type of surgical needle is designed to separate tissue fibres rather than cut them, making it ideal for intestinal and vascular anastomoses?', opts: ['Reverse cutting needle', 'Conventional cutting needle', 'Round-bodied (taper point) needle', 'Spatula needle'], ans: 2, exp: 'الإبرة المدورة (Round-bodied) تفصل الألياف دون قطعها وتستخدم في الأمعاء والأوعية الدموية.' },
+  { lec: '7', q: 'Which suture material is a synthetic monofilament absorbable suture with prolonged tensile strength retention (up to 180 days for complete absorption)?', opts: ['Plain Catgut', 'Polydioxanone (PDS)', 'Silk', 'Polyglactin (Vicryl)'], ans: 1, exp: 'خيط PDS هو خيط صناعي أحادي الخيط قابل للامتصاص يحتفظ بقوة الشد لفترة طويلة ويمتص بالكامل خلال 180 يوماً.' }
+];
+
+let activeCards = [...cardsData];
+let cIdx = 0;
+let doneSet = new Set();
+
+let activeQuiz = [...quizData];
+let qIdx = 0;
+let score = 0;
+let isAnswered = false;
+
+function toggleTheme() {
+  const body = document.body;
+  const btn = document.getElementById('themeBtn');
+  if (body.getAttribute('data-theme') === 'dark') {
+    body.removeAttribute('data-theme');
+    btn.textContent = '🌙 الوضع الداكن';
+  } else {
+    body.setAttribute('data-theme', 'dark');
+    btn.textContent = '☀️ الوضع الفاتح';
+  }
+}
+
+function toggleRecall() {
+  document.body.classList.toggle('recall-mode');
+  document.getElementById('recallBtn').classList.toggle('active');
+}
+
+document.querySelectorAll('.num').forEach(el => {
+  el.addEventListener('click', () => el.classList.toggle('revealed'));
+});
+
+function switchMode(mode, btn) {
+  document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('studyView').classList.toggle('hidden', mode !== 'study');
+  document.getElementById('cardsView').classList.toggle('hidden', mode !== 'cards');
+  document.getElementById('quizView').classList.toggle('hidden', mode !== 'quiz');
+  document.getElementById('recallBtn').classList.toggle('hidden', mode !== 'study');
+}
+
+function selectLecture(lec, btn) {
+  document.querySelectorAll('.lec-pill').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+
+  document.querySelectorAll('.lec-section').forEach(sec => {
+    sec.style.display = (lec === 'all' || sec.dataset.lec === lec) ? 'block' : 'none';
+  });
+
+  activeCards = lec === 'all' ? [...cardsData] : cardsData.filter(c => c.lec === lec);
+  cIdx = 0;
+  renderCard();
+
+  activeQuiz = lec === 'all' ? [...quizData] : quizData.filter(q => q.lec === lec);
+  resetQuiz();
+}
+
+function renderCard() {
+  const card = document.getElementById('flashcard');
+  card.classList.remove('flipped');
+  const item = activeCards[cIdx];
+  document.getElementById('fcCount').textContent = `بطاقة ${cIdx + 1} من ${activeCards.length}`;
+  document.getElementById('fcTag').textContent = `محاضرة ${item.lec}`;
+  document.getElementById('fcQ').textContent = item.q;
+  document.getElementById('fcA').textContent = item.a;
+}
+
+function nextCard() { cIdx = (cIdx + 1) % activeCards.length; renderCard(); }
+function prevCard() { cIdx = (cIdx - 1 + activeCards.length) % activeCards.length; renderCard(); }
+function shuffleCards() {
+  activeCards.sort(() => Math.random() - 0.5);
+  cIdx = 0;
+  renderCard();
+}
+function markCard() {
+  doneSet.add(activeCards[cIdx].q);
+  document.getElementById('fcDone').textContent = `المُتقنة: ${doneSet.size}`;
+  nextCard();
+}
+
+function renderQ() {
+  isAnswered = false;
+  const q = activeQuiz[qIdx];
+  document.getElementById('qCount').textContent = `سؤال ${qIdx + 1} من ${activeQuiz.length}`;
+  document.getElementById('qProg').style.width = `${(qIdx / activeQuiz.length) * 100}%`;
+  document.getElementById('qLecLabel').textContent = `محاضرة ${q.lec} • سؤال سريري`;
+  document.getElementById('qText').textContent = q.q;
+  document.getElementById('qExp').style.display = 'none';
+  document.getElementById('nextBtn').classList.add('hidden');
+
+  const optsContainer = document.getElementById('qOpts');
+  optsContainer.innerHTML = '';
+  q.opts.forEach((opt, idx) => {
+    const b = document.createElement('button');
+    b.className = 'q-opt';
+    b.textContent = `${String.fromCharCode(65 + idx)}. ${opt}`;
+    b.onclick = () => checkAns(idx, b);
+    optsContainer.appendChild(b);
+  });
+}
+
+function checkAns(idx, btn) {
+  if (isAnswered) return;
+  isAnswered = true;
+  const q = activeQuiz[qIdx];
+  const btns = document.querySelectorAll('.q-opt');
+  btns.forEach(b => b.disabled = true);
+
+  if (idx === q.ans) {
+    btn.classList.add('correct');
+    score++;
+    document.getElementById('qScore').textContent = `الدرجة: ${score}`;
+  } else {
+    btn.classList.add('wrong');
+    btns[q.ans].classList.add('correct');
+  }
+
+  const exp = document.getElementById('qExp');
+  exp.textContent = `💡 التوضيح: ${q.exp}`;
+  exp.style.display = 'block';
+  document.getElementById('nextBtn').classList.remove('hidden');
+}
+
+function nextQ() {
+  qIdx++;
+  if (qIdx < activeQuiz.length) {
+    renderQ();
+  } else {
+    document.getElementById('qProg').style.width = '100%';
+    document.getElementById('quizActive').classList.add('hidden');
+    document.getElementById('quizDone').classList.remove('hidden');
+    const pct = Math.round((score / activeQuiz.length) * 100);
+    document.getElementById('finalScore').textContent = `نتيجتك النهائية: ${score} من ${activeQuiz.length} (${pct}%)`;
+  }
+}
+
+function resetQuiz() {
+  qIdx = 0;
+  score = 0;
+  document.getElementById('qScore').textContent = 'الدرجة: 0';
+  document.getElementById('quizActive').classList.remove('hidden');
+  document.getElementById('quizDone').classList.add('hidden');
+  renderQ();
+}
+
+renderCard();
+renderQ();
+</script>
+</body>
+</html>
